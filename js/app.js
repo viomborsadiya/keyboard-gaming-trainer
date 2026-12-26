@@ -583,7 +583,7 @@
       html += `<div class="edit"><h3>${esc(say(c))}</h3>${moving ? `<p role="status">Press the key you use for ${esc((game.keys[c] || say(c)).toLowerCase())}, or click it on the keyboard. Esc cancels.</p>` : `
         <label for="ed-a">What it does<input id="ed-a" maxlength="40" autocomplete="off" value="${esc(game.keys[c] || '')}"></label>
         <label for="ed-f">Finger<select id="ed-f">${Object.entries(FINGERS).map(([f, n]) => `<option value="${f}" ${f === game.fingers[c] ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-        <p class="key-lock" role="status"><span aria-hidden="true">✓</span> Assigned to this game <small>This key stays available in practice.</small></p>
+        <p class="key-lock" role="status"><span aria-hidden="true">${on ? '✓' : '+'}</span> ${on ? 'Assigned to this game' : 'Add this key to the game'} <small>${on ? 'This key stays available in practice.' : 'Save an action and finger to add this key.'}</small></p>
         <div class="key-actions"><button type="button" id="ed-move">Change keyboard position</button><button type="button" id="ed-done" class="main">Save changes</button></div>
         ${told ? `<p class="wide" role="status">${esc(told)} Combos and drills follow.</p>` : ''}`}</div>`;
     } else if (!picking()) {
