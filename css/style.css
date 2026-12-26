@@ -264,3 +264,13 @@ summary { cursor: pointer; }
   .focus #screen { height: auto; min-height: clamp(200px, calc(100dvh - 520px), 620px); }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+
+
+/* Library enhancements */
+.library-tools,.game-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.game-choice{display:flex;flex-direction:column;gap:8px;min-width:0}
+.game-choice>.card{width:100%;height:100%}
+.game-actions button{flex:1 1 auto;font-size:14px;padding:8px 10px}
+.game-actions .customize{border-color:var(--acc);color:var(--text)}
+.library-tools button{font-size:14px}
+@media(max-width:520px){.game-actions button{font-size:13px;padding:7px}}
