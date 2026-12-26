@@ -274,3 +274,48 @@ summary { cursor: pointer; }
 .game-actions .customize{border-color:var(--acc);color:var(--text)}
 .library-tools button{font-size:14px}
 @media(max-width:520px){.game-actions button{font-size:13px;padding:7px}}
+
+
+/* Accessible, guided key editor refresh */
+.edit {
+  align-items: stretch;
+  gap: 12px;
+  padding: clamp(14px, 2.2vw, 22px);
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--acc) 42%, var(--line));
+  border-left: 4px solid var(--acc);
+  box-shadow: 0 10px 28px rgba(0,0,0,.16);
+}
+.edit h3 { flex: 1 1 100%; font-size: clamp(24px, 3vw, 32px); }
+.edit label { flex: 1 1 220px; min-width: min(220px, 100%); gap: 7px; }
+.edit label > input, .edit label > select { width: 100%; min-height: 46px; }
+.key-lock {
+  flex: 1 1 220px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  align-content: center; padding: 10px 13px;
+  border: 1px solid color-mix(in srgb, var(--acc) 38%, var(--line));
+  border-radius: 8px; background: color-mix(in srgb, var(--acc) 10%, var(--bg2));
+  color: var(--text); font-weight: 650;
+}
+.key-lock > span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: var(--ink); }
+.key-lock small { flex-basis: 100%; padding-left: 32px; color: var(--soft); font-weight: 400; }
+.key-actions { display: flex; flex: 1 1 100%; flex-wrap: wrap; justify-content: flex-end; gap: 9px; }
+.key-actions button { min-height: 44px; }
+.key-actions .main { clip-path: none; border-radius: 7px; font-size: 17px; }
+.book { background: color-mix(in srgb, var(--bg2) 82%, transparent); border: 1px solid var(--line); border-radius: 12px; padding: clamp(14px, 2vw, 22px); }
+.book h3 { font-size: clamp(22px, 2.5vw, 28px); }
+.book .row { flex-wrap: wrap; }
+.book form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px 12px; }
+.book form label { grid-column: 1 / -1; color: var(--soft); font-weight: 600; }
+.book form input { width: 100%; min-width: 0; }
+.book form .soft, .book form .err { grid-column: 1 / -1; }
+@media (max-width: 600px) {
+  .edit { display: grid; grid-template-columns: minmax(0,1fr); }
+  .edit label { min-width: 0; }
+  .key-actions { display: grid; grid-template-columns: 1fr; }
+  .key-actions button { width: 100%; }
+  .book form { grid-template-columns: minmax(0,1fr); }
+  .book form button { width: 100%; }
+  #games { padding-left: 16px; padding-right: 16px; }
+  .lib-head h2 { font-size: 34px; }
+}
