@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keyboard gaming trainer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Practise the default keys of the most-played PC games, with the right finger on every key.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0b10'/%3E%3Cg fill='%23f5a524'%3E%3Crect x='6' y='8' width='24' height='24' rx='5'/%3E%3Crect x='34' y='8' width='24' height='24' rx='5' opacity='.5'/%3E%3Crect x='6' y='36' width='52' height='20' rx='5' opacity='.75'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <h1><span id="logo"></span>Keyboard gaming trainer</h1>
+  <nav aria-label="Pages">
+    <button type="button" data-view="games">Games</button>
+    <button type="button" data-view="practice">Practice</button>
+    <button type="button" data-view="progress">Progress</button>
+    <button type="button" data-view="check">Keyboard check</button>
+  </nav>
+  <div id="rank"></div>
+  <button type="button" id="full">Full screen</button>
+</header>
+
+<main id="games" hidden>
+  <section class="hero" id="hero" aria-label="Continue" hidden></section>
+  <div class="lib-head">
+    <div><h2>Choose your game</h2><p class="soft">The default keys, fingers and combos are already set up. You can change all of them.</p></div>
+    <label for="find">Find a game<input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="CS, Valo, Minecraft"></label>
+  </div>
+  <div id="shelves"></div>
+</main>
+
+<main id="practice" hidden>
+  <div class="bar">
+    <div id="modes" role="group" aria-label="Drill"></div>
+    <button type="button" id="open-set">Practice settings</button>
+  </div>
+  <section id="screen" aria-label="Drill screen">
+    <div id="time"><span></span></div>
+    <div id="hud"></div>
+    <div id="stage"></div>
+  </section>
+  <div class="rig">
+    <div class="hand" id="hand-l"></div>
+    <div class="case"><div id="kb"></div></div>
+    <div class="hand" id="hand-r"></div>
+  </div>
+  <div id="panel"></div>
+</main>
+
+<main id="progress" hidden></main>
+
+<main id="check" hidden>
+  <h2>Keyboard check</h2>
+  <p class="lead">Press keys and watch them light up. Then hold each set below all at once. If a set never ticks, your keyboard cannot report those keys together. That is a limit of the hardware, not of your fingers.</p>
+  <div class="count"><p><strong id="held-n">0</strong> held now</p><p><strong id="held-max">0</strong> most at once</p><p id="held-list"></p></div>
+  <div class="rig"><div class="case"><div id="kb-check"></div></div></div>
+  <div id="sets"></div>
+  <h3>Before a long session</h3>
+  <ul class="notes">
+    <li>Turn off the Sticky Keys shortcut in Windows (Settings, Accessibility, Keyboard). Otherwise pressing Shift five times opens a pop-up in the middle of a game.</li>
+    <li>In a normal browser window, Ctrl+W closes the tab. Drills with Ctrl open in full screen, which needs Chrome or Edge.</li>
+    <li>Rest for a few minutes every half hour, and stop if your hand or wrist hurts.</li>
+  </ul>
+</main>
+
+<dialog id="settings" aria-labelledby="set-title">
+  <header><h2 id="set-title">Practice settings</h2><button type="button" id="set-close">Done</button></header>
+  <div id="set-body"></div>
+</dialog>
+
+<dialog id="new-game" aria-labelledby="ng-title">
+  <form method="dialog">
+    <h2 id="ng-title">Add your own game</h2>
+    <label for="ng-name">Name</label>
+    <input id="ng-name" maxlength="40" required autocomplete="off">
+    <label for="ng-start">Hand position</label>
+    <select id="ng-start"></select>
+    <p>You can then click keys on the keyboard to add them, and add your own combos.</p>
+    <div class="row"><button type="submit" value="ok" class="main">Create</button><button type="button" id="ng-cancel">Cancel</button></div>
+  </form>
+</dialog>
+
+<noscript>This trainer needs JavaScript.</noscript>
+<script src="js/games.js"></script>
+<script src="js/titles.js"></script>
+<script src="js/art.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/store.js"></script>
+<script src="js/keyboard.js"></script>
+<script src="js/drills.js"></script>
+<script src="js/app.js"></script>
+<script src="js/options.js"></script>
+<script src="js/library.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/check.js"></script>
+<script>KT.app.start();</script>
+</body>
+</html>
