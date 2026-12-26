@@ -27,6 +27,7 @@
     <div><h2>Choose your game</h2><p class="soft">The default keys, fingers and combos are already set up. You can change all of them.</p></div>
     <label for="find">Find a game<input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="CS, Valo, Minecraft"></label>
   </div>
+  <div class="library-tools"><button type="button" id="backup-export">Export backup</button><button type="button" id="backup-import">Import backup</button><input id="backup-file" type="file" accept="application/json,.json" hidden></div>
   <div id="shelves"></div>
 </main>
 
@@ -92,6 +93,7 @@
 <script src="js/app.js"></script>
 <script src="js/options.js"></script>
 <script src="js/library.js"></script>
+<script src="js/enhancements.js"></script>
 <script src="js/progress.js"></script>
 <script src="js/check.js"></script>
 <script>KT.app.start();</script>
