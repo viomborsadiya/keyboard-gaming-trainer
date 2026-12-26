@@ -58,7 +58,7 @@
       ['edits','keys','picks'].forEach(k => delete A.db[k][id]);
       A.save(); A.pages.games();
     }
-  });
+  }, true);
 
   $('#backup-export').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify({ product:'keyboard-gaming-trainer', version:1, exportedAt:new Date().toISOString(), data:JSON.parse(localStorage.getItem(KT.STORE)||'{}') }, null, 2)], {type:'application/json'});
