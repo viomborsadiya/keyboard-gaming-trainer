@@ -16,9 +16,10 @@
 
   function edited(base) {
     const e = Object.assign(blank(), db.edits[base.id]), g = KT.remap(base, e.map);
+    // Assigned keys are permanent: old saved exclusions are restored instead of hiding keys.
     g.fingers = Object.assign({}, base.fingers, e.fingers);
     Object.assign(g.keys, e.keys);
-    for (const c of e.off) delete g.keys[c];
+    e.off = []; // keep every assigned key available in every drill
     g.home = g.home.filter(c => c in g.keys);
     const moves = g.move || {}, steer = g.home.filter(c => c in moves).map(c => g.fingers[c]);
     g.home = g.home.filter(c => c in moves || !steer.includes(g.fingers[c]));
@@ -582,8 +583,8 @@
       html += `<div class="edit"><h3>${esc(say(c))}</h3>${moving ? `<p role="status">Press the key you use for ${esc((game.keys[c] || say(c)).toLowerCase())}, or click it on the keyboard. Esc cancels.</p>` : `
         <label for="ed-a">What it does<input id="ed-a" maxlength="40" autocomplete="off" value="${esc(game.keys[c] || '')}"></label>
         <label for="ed-f">Finger<select id="ed-f">${Object.entries(FINGERS).map(([f, n]) => `<option value="${f}" ${f === game.fingers[c] ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-        <label class="tick" for="ed-on"><input type="checkbox" id="ed-on" ${on ? 'checked' : ''}>Practise this key</label>
-        <button type="button" id="ed-move" ${on ? '' : 'disabled'}>Move to another key</button><button type="button" id="ed-done">Done</button>
+        <p class="key-lock" role="status"><span aria-hidden="true">✓</span> Assigned to this game <small>This key stays available in practice.</small></p>
+        <div class="key-actions"><button type="button" id="ed-move">Change keyboard position</button><button type="button" id="ed-done" class="main">Save changes</button></div>
         ${told ? `<p class="wide" role="status">${esc(told)} Combos and drills follow.</p>` : ''}`}</div>`;
     } else if (!picking()) {
       html += `<p class="legend">${game.own ? 'Click any key to add it, name it or change its finger.' : 'Click a key to move it, change its finger or leave it out.'}</p>`;
@@ -606,9 +607,8 @@
   function applyEdit(what) {
     const e = edit(game.id), c = editing;
     if (game.fingers[c] !== $('#ed-f').value) e.fingers[c] = $('#ed-f').value;
-    e.off = e.off.filter(x => x !== c);
-    if (!$('#ed-on').checked) e.off.push(c); // its name stays, for when it comes back
-    else if (what === 'ed-a') e.keys[c] = $('#ed-a').value.trim();
+    e.off = []; // key assignments cannot be removed from a game
+    if (what === 'ed-a') e.keys[c] = $('#ed-a').value.trim();
     else if (!(c in e.keys) && !(c in KT.remap(findGame(game.id), e.map).keys)) e.keys[c] = '';
     save(); loadGame(game.id); drawModes(); drawBoard();
   }
@@ -623,7 +623,7 @@
   let field = false;
   addEventListener('mousedown', e => {
     const naming = document.activeElement.id === 'ed-a';
-    field = naming && !!e.target.closest('#ed-f, #cb, .tick, .on');
+    field = naming && !!e.target.closest('#ed-f, #cb, .on');
     if (naming && e.target.closest('button')) e.preventDefault();
   }, true);
   addEventListener('click', e => { if (document.activeElement.id === 'ed-a' && e.target.closest('button')) document.activeElement.blur(); }, true);
@@ -631,7 +631,6 @@
     const id = e.target.id;
     if (e.target.dataset.combo) { const i = e.target.dataset.combo; tick([game.combos[i]], e.target.checked); $(`[data-combo="${i}"]`).focus(); return; }
     if (!editing || !e.target.closest('.edit')) return;
-    if (id !== 'ed-on') $('#ed-on').checked = true;
     applyEdit(id);
     if (id === 'ed-a' && field) { field = false; return; }
     idle();
@@ -667,7 +666,7 @@
     let name = c.name;
     for (let i = 2; taken(name); i++) name = `${c.name} ${i}`;
     x.combos.push(`${name}: ${KT.comboText(c)}`);
-    for (const k of c.steps.flatMap(s => s.keys)) x.off = x.off.filter(o => o !== k);
+    x.off = [];
     $('#cb').value = '';
     save(); loadGame(game.id); drawBoard(); idle(); $('#cb').focus();
   });
